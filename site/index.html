@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToonBite</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tooncream: '#efe7db',
+                        toonink: '#1c1917',
+                        toonred: '#c33a27',
+                        toonyellow: '#facc15'
+                    },
+                    fontFamily: {
+                        cartoon: ['Bangers', 'cursive'],
+                        modern: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'comic': '6px 6px 0px 0px rgba(28,25,23,1)',
+                        'comic-hover': '2px 2px 0px 0px rgba(28,25,23,1)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        /* Fundo Espiral */
+        @keyframes spin-slow {
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .bg-spiral {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150vw;
+            height: 150vw;
+            background: repeating-conic-gradient(
+                from 0deg,
+                transparent 0deg 15deg,
+                rgba(28, 25, 23, 0.03) 15deg 30deg
+            );
+            transform: translate(-50%, -50%) rotate(0deg);
+            animation: spin-slow 90s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes spin-slow {
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .bg-spiral, .bg-spiral-red {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150vw;
+            height: 150vw;
+            transform: translate(-50%, -50%) rotate(0deg);
+            animation: spin-slow 90s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+            .bg-spiral-red {
+            background: repeating-conic-gradient(
+                from 0deg,
+                transparent 0deg 15deg,
+                rgba(255, 255, 255, 0.08) 15deg 30deg
+            );
+        }
+
+        /* Classe para animação de flutuação */
+        .float-anim { display: inline-block; }
+    </style>
+</head>
+<body class="bg-tooncream text-toonink font-modern antialiased overflow-x-hidden">
+
+    <nav class="w-full py-4 px-8 md:px-16 flex justify-between items-center sticky top-0 z-50 bg-tooncream border-b-4 border-toonink shadow-sm">
+        <a href="#" class="nav-logo shrink-0">
+            <img src="logofinal.png" alt="TooonBite Logo" class="h-16 md:h-20 object-contain transform hover:scale-105 transition-transform">
+        </a>
+        
+        <div class="hidden lg:flex gap-8 font-cartoon tracking-wider text-2xl">
+            <a href="#about" class="hover:text-toonred transition-colors">Sobre Nós</a>
+            <a href="#gallery" class="hover:text-toonred transition-colors">Galeria</a>
+            <a href="#contact" class="hover:text-toonred transition-colors">Contactos</a>
+        </div>
+
+        <div class="flex items-center">
+            <a href="https://xd.adobe.com/view/e36916c0-5b6f-4b1e-845e-5e6258966f5d-b63a/" target="_blank" class="bg-toonyellow border-4 border-toonink shadow-comic hover:shadow-comic-hover hover:translate-y-1 hover:translate-x-1 text-toonink px-6 py-2 rounded-xl font-cartoon text-xl transition-all duration-200 whitespace-nowrap">
+                Instale nossa App
+            </a>
+        </div>
+    </nav>
+
+    <header class="relative w-full min-h-[85vh] flex flex-col items-center justify-center px-8 md:px-16 overflow-hidden bg-tooncream border-b-4 border-toonink text-center">
+        <div class="bg-spiral"></div>
+
+        <div class="w-full max-w-4xl flex flex-col items-center z-10 hero-text">
+            <div class="inline-block bg-toonred text-white border-2 border-toonink px-4 py-1 rounded-full text-sm font-bold tracking-wide mb-6 transform -rotate-2 shadow-comic">
+                DA TELEVISÃO DIRETO PARA O TEU PRATO!
+            </div>
+            <h1 class="text-6xl md:text-8xl font-cartoon leading-none mb-6 text-toonink drop-shadow-md">
+                SABOR <span class="text-toonred">A Infância</span> <br>No Seu Prato!
+            </h1>
+            <p class="text-lg text-gray-700 mb-8 max-w-2xl leading-relaxed font-medium mx-auto opacity-0 reveal-up">
+                Experimente o sabor da nostalgia em cada mordida! Nossos hambúrgueres deliciosos e batatas fritas crocantes são elaborados com a perfeição da culinária moderna com aquele toque especial.
+            </p>
+            <div class="flex gap-4 justify-center">
+                <a href="#gallery" class="float-anim bg-toonred text-white border-4 border-toonink px-8 py-3 rounded-2xl font-cartoon text-2xl tracking-wide shadow-comic hover:shadow-comic-hover hover:translate-y-1 hover:translate-x-1 transition-all">
+                    Veja nossa COMIDA
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="py-24 px-8 md:px-16 bg-toonink text-tooncream relative overflow-hidden">
+        <div class="max-w-6xl mx-auto flex flex-col items-center">
+            <div class="flex flex-col md:flex-row items-center gap-12 w-full mb-16">
+                <div class="w-full md:w-1/2 section-slide-left">
+                    <h2 class="text-5xl md:text-6xl font-cartoon text-toonyellow mb-6">Conheça nossa história</h2>
+                    <p class="text-lg mb-6 leading-relaxed opacity-90">
+                      A ToonBite começou em 2025 como um projeto escolar no curso de Multimédia. Na ToonBite, acreditamos que comer bem também pode ser divertido. Nossa lanchonete nasceu do desejo de criar um espaço onde sabor, criatividade e uma boa dose de fantasia se encontram. Cada detalhe, do ambiente ao cardápio, foi pensado para oferecer uma experiência única, que faz você se sentir parte de um mundo colorido e cheio de personalidade.          
+                    </p>
+                    <p class="text-lg leading-relaxed opacity-90">
+                      Mais do que uma lanchonete, a ToonBite é um ponto de encontro para quem busca leveza no dia a dia. Queremos que cada visita seja um respiro, um convite para relaxar, sorrir e aproveitar o melhor da gastronomia casual com um toque lúdico. Se você procura um lugar com personalidade, clima descontraído e sabores que conquistam no primeiro mordida, a ToonBite é o seu destino. Venha descobrir esse universo cheio de sabor e diversão — estamos prontos para receber você!        
+                    </p>
+                </div>
+                <div class="w-full md:w-1/2 flex justify-center section-slide-right">
+                    <div class="float-anim w-64 h-64 bg-toonred rounded-full border-8 border-tooncream flex items-center justify-center transform -rotate-6 shadow-xl">
+                        <span class="font-cartoon text-5xl text-tooncream text-center leading-tight">Since<br>2025</span>
+                    </div>
+                </div>
+            </div>
+
+        <div class="video-card w-full max-w-4xl border-8 border-tooncream rounded-3xl overflow-hidden shadow-comic">
+    <div class="relative w-full" style="padding-top: 56.25%;"> <iframe 
+            src="https://drive.google.com/file/d/1Wg7o2elU-bxWgNsQlQXFNaTUkRCcLnGy/preview" 
+            class="absolute top-0 left-0 w-full h-full border-none" 
+            allow="autoplay; fullscreen" 
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-24 px-8 md:px-16 bg-tooncream border-b-4 border-toonink">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl md:text-6xl font-cartoon text-toonred mb-12 text-center reveal-up">Galeria</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="gallery-item col-span-1 sm:col-span-2 md:col-span-2 row-span-2 border-4 border-toonink rounded-2xl overflow-hidden shadow-comic group">
+                    <img src="foto1.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item border-4 border-toonink rounded-2xl overflow-hidden shadow-comic group">
+                    <img src="foto4.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item border-4 border-toonink rounded-2xl overflow-hidden shadow-comic group">
+                    <img src="foto2.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item col-span-1 sm:col-span-2 border-4 border-toonink rounded-2xl overflow-hidden shadow-comic group">
+                    <img src="foto5.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reservas" class="relative py-24 px-8 md:px-16 bg-toonred text-tooncream border-b-4 border-toonink text-center overflow-hidden">
+        <div class="bg-spiral-red"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <h2 class="text-5xl md:text-7xl font-cartoon mb-6 text-white drop-shadow-lg">Reserve a sua mesa!</h2>
+            <p class="text-xl md:text-2xl font-medium mb-10 opacity-95 leading-relaxed">
+                As nossas reservas são feitas <span class="font-bold underline">exclusivamente</span> através da nossa aplicação oficial!
+            </p>
+            <a href="https://xd.adobe.com/view/e36916c0-5b6f-4b1e-845e-5e6258966f5d-b63a/" target="_blank" class="float-anim inline-block bg-white text-toonred border-4 border-toonink px-10 py-4 rounded-2xl font-cartoon text-3xl shadow-comic hover:shadow-comic-hover hover:translate-y-1 hover:translate-x-1 transition-all">
+                Fazer Reserva na App
+            </a>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-8 md:px-16 bg-toonyellow text-toonink border-b-4 border-toonink">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
+            <div class="section-slide-left">
+                <h2 class="text-5xl md:text-6xl font-cartoon mb-6">Entre em Contacto!</h2>
+                <div class="space-y-6">
+                    <div class="contact-card flex items-center gap-4 bg-white p-4 border-4 border-toonink rounded-xl shadow-comic">
+                        <span class="text-3xl">📍</span><p>Rua Martinho da Vila 23, Lisboa</p>
+                    </div>
+                    <div class="contact-card flex items-center gap-4 bg-white p-4 border-4 border-toonink rounded-xl shadow-comic">
+                        <span class="text-3xl">📞</span><p>965 627 728</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="section-slide-right bg-white border-4 border-toonink p-8 rounded-3xl shadow-comic flex flex-col gap-6">
+                <input type="text" placeholder="Seu nome" class="border-4 border-toonink rounded-xl p-3 outline-none focus:bg-tooncream font-medium">
+                <input type="email" placeholder="Endereço de Email" class="border-4 border-toonink rounded-xl p-3 outline-none focus:bg-tooncream font-medium">
+                <textarea placeholder="Mensagem" rows="4" class="border-4 border-toonink rounded-xl p-3 outline-none focus:bg-tooncream font-medium resize-none"></textarea>
+                <button class="bg-toonred text-white border-4 border-toonink px-8 py-4 rounded-xl font-cartoon text-2xl shadow-comic hover:shadow-comic-hover hover:translate-y-1 hover:translate-x-1 transition-all">
+                    Envie seu email
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-toonink text-tooncream py-12 px-8 text-center">
+        <img src="logofinal.png" class="h-20 mx-auto mb-4 brightness-0 invert">
+        <p class="font-cartoon text-xl">&copy; 2025 TooonBite. Projeto PAP EPCI.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Animação de Entrada (Logo e Botões do Header)
+            gsap.from("nav > *", { y: -20, opacity: 0, duration: 0.8, stagger: 0.1, ease: "back.out" });
+
+            // 2. Animação Hero Text
+            gsap.from(".hero-text h1", { scale: 0.8, opacity: 0, duration: 1, ease: "back.out(1.7)" });
+            gsap.to(".reveal-up", { opacity: 1, y: 0, duration: 1, delay: 0.5 });
+
+            // 3. Efeito de Flutuação Contínua (Botões e Selo)
+            gsap.to(".float-anim", {
+                y: -10,
+                duration: 2,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
+                stagger: 0.2
+            });
+
+            // 4. Animações de Scroll (Sections)
+            gsap.utils.toArray('.section-slide-left').forEach(el => {
+                gsap.from(el, { scrollTrigger: el, x: -100, opacity: 0, duration: 1, ease: "power2.out" });
+            });
+
+            gsap.utils.toArray('.section-slide-right').forEach(el => {
+                gsap.from(el, { scrollTrigger: el, x: 100, opacity: 0, duration: 1, ease: "power2.out" });
+            });
+
+            gsap.to(".video-container", { scrollTrigger: ".video-container", scale: 1, opacity: 1, duration: 1, ease: "power2.out" });
+
+            // 5. Galeria (Efeito Cascata)
+            gsap.from(".gallery-item", {
+                scrollTrigger: "#gallery",
+                scale: 0.8,
+                opacity: 0,
+                duration: 0.6,
+                stagger: 0.2,
+                ease: "back.out(1.2)"
+            });
+
+            // 6. Contact Cards Pop
+            gsap.from(".contact-card", {
+                scrollTrigger: "#contact",
+                y: 30,
+                opacity: 0,
+                stagger: 0.3,
+                duration: 0.8
+            });
+        });
+    </script>
+</body>
+</html>
